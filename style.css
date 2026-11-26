@@ -198,7 +198,6 @@ button.house.open { background: #fff7de; }
 #notice:not(:empty) { position: fixed; z-index: 20; bottom: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 18px); padding: 10px 16px; border-radius: 12px; background: #43245e; color: #fff; pointer-events: none; font-weight: 700; box-shadow: 0 4px 16px #3213493b; }
 
 .reading-tabs, .reading-actions, .reading-settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.reading-header [data-action="music"] { visibility: hidden; }
 .pyramid { margin: 12px auto 0; padding: 10px; width: min(760px,100%); background: #f6edff; border-radius: 18px; }
 .pyramid-gold { background: #fff4d9; }.pyramid-blue { background: #e6f6ff; }.pyramid-pink { background: #fdeaf7; }
 .reading-row { display: grid; width: max(var(--row-width), min(100%, 255px)); grid-template-columns: auto 1fr; align-items: center; gap: 5px; margin: auto; border: 2px solid #e0c8f2; border-radius: 39px; background: white; }
@@ -273,7 +272,6 @@ button.house.open { background: #fff7de; }
   .menu-card strong { font-size: .92rem; }
   .menu-card small { font-size: .875rem; }
   .reading-header { grid-template-columns: auto 1fr; }
-  .reading-header [data-action="music"] { display: none; }
   .pyramid { padding: 5px; }
   .reading-row { gap: 0; }
   .reading-line { padding-right: 4px; }
@@ -333,4 +331,15 @@ button.house.open { background: #fff7de; }
   .reading-header > :last-child { display: none; }
   .menu-check:not(:empty) { display: block; grid-column: 1 / -1; line-height: .6; text-align: right; }
   .menu-check:empty { display: none; }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+  .reading { padding-block: 13px; }
+  .reading .pyramid { margin-top: 6px; padding-block: 5px; }
+  .reading-row + .reading-row { margin-top: 2px; }
+  .reading-instruction { margin-block: 6px 8px; }
+  .reading-settings { margin-top: 3px; }
+  .reading-status { min-height: 20px; }
+  .reading-header, .reading-tabs, .reading-actions { gap: 4px; }
+  .shell:has(.reading) footer { padding-block: 7px; }
 }
