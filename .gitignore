@@ -1,0 +1,6 @@
+*.zip
+*.log
+.netlify/
+.browser-test/
+Thumbs.db
+Desktop.ini
