@@ -82,8 +82,9 @@ async function speakReading(lineIndex, wordIndex, expressive = false) {
     const row = app.querySelector('[data-row="' + index + '"]');
     const line = pyramid.lines[index];
     if (expressive) {
-      const ok = await playVoice("words", line, {
-        rate: state.rate, whole: true,
+      const standaloneI = line === "I";
+      const ok = await playVoice("words", standaloneI ? "reading-i" : line, {
+        rate: state.rate, whole: !standaloneI,
         onStart: () => row.classList.add("speaking-line"),
       });
       if (!current()) return;
@@ -94,7 +95,7 @@ async function speakReading(lineIndex, wordIndex, expressive = false) {
       const words = row.querySelectorAll(".reading-word");
       for (let w = wordIndex ?? 0; w <= (wordIndex ?? tokens.length - 1); w++) {
         const text = tokens[w].toLowerCase().replace(/[^a-z]/g, "");
-        const ok = await playVoice("words", text, {
+        const ok = await playVoice("words", text === "i" ? "reading-i" : text, {
           rate: state.rate, onStart: () => words[w].classList.add("speaking"),
         });
         if (!current()) return;

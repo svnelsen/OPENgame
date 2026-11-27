@@ -9,6 +9,7 @@ const wordFiles = {
     "hit":  "audio/words/OPENgame_words/hit.mp3",
     "hot":  "audio/words/OPENgame_words/hot.mp3",
     "i":  "audio/words/OPENgame_words/i.mp3",
+    "reading-i": "audio/words/OPENgame_words/i-pronoun.wav",
     "me":  "audio/words/OPENgame_words/me.mp3",
     "met":  "audio/words/OPENgame_words/met.mp3",
     "no":  "audio/words/OPENgame_words/no.mp3",
